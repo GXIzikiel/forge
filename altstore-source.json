@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "2.0.14",
+          "buildVersion": "35",
+          "date": "2026-12-02T08:28:36Z",
+          "localizedDescription": "Automated iOS build from commit cfb3a6a.",
+          "downloadURL": "https://github.com/GXIzikiel/forge/releases/download/ios-2.0.14-35/forge-ios.ipa",
+          "size": 257013272,
+          "sha256": "9670dd02805249bcb0e03cc55768465e00b45b481c74867b52defa09da084c3b"
+        },
+        {
+          "version": "2.0.14",
           "buildVersion": "34",
           "date": "2026-11-24T06:29:12Z",
           "localizedDescription": "Automated iOS build from commit 645786e.",
@@ -49,15 +58,6 @@
           "downloadURL": "https://github.com/GXIzikiel/forge/releases/download/ios-2.0.14-29/forge-ios.ipa",
           "size": 253254123,
           "sha256": "6943f38afe8fc9fb322331e3ea056ad970e285d3b8aeaa56c37a53256173ceea"
-        },
-        {
-          "version": "2.0.14",
-          "buildVersion": "28",
-          "date": "2026-10-28T07:07:56Z",
-          "localizedDescription": "Automated iOS build from commit 7057e30.",
-          "downloadURL": "https://github.com/GXIzikiel/forge/releases/download/ios-2.0.14-28/forge-ios.ipa",
-          "size": 253004264,
-          "sha256": "5f13372c1165dee39f45e9a6cc0a22ec3d6e947ba1955fca79fd24002d6fdacc"
         }
       ],
       "appPermissions": {
