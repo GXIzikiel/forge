@@ -37,7 +37,7 @@ jobs:
     env:
       APP_ID: ${{ github.event.inputs.bundle_id || 'forge.cardforge.ios' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -77,7 +77,7 @@ jobs:
           echo "Upstream:     $(git rev-parse upstream/master)"
 
       - name: Setup java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -223,7 +223,7 @@ jobs:
           fi
 
       - name: Checkout AltStore feed branch
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: altstore
           path: altstore-feed
