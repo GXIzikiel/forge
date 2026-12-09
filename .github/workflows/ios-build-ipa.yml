@@ -243,6 +243,8 @@ jobs:
           python3 - <<'PY'
           import json
           import os
+          import re
+          import subprocess
           from pathlib import Path
 
           path = Path("altstore-feed/altstore-source.json")
@@ -271,9 +273,51 @@ jobs:
               }
               apps.insert(0, app)
 
+          source = os.environ["SOURCE_SHA"]
+          build = int(os.environ["BUILD"])
           notes = os.environ.get("RELEASE_NOTES", "").strip()
+
+          def git(*args):
+              return subprocess.run(
+                  ["git", *args], check=True, capture_output=True,
+                  text=True, encoding="utf-8", errors="replace"
+              ).stdout.strip()
+
           if not notes:
-              notes = f"Automated iOS build from commit {os.environ['SOURCE_SHA'][:7]}."
+              previous = max(
+                  (v for v in app.get("versions", [])
+                   if str(v.get("buildVersion", "")).isdigit()
+                   and int(v["buildVersion"]) < build),
+                  key=lambda v: int(v["buildVersion"]), default=None
+              )
+              notes = "Changelog non disponibile: nessuna build precedente nel feed."
+              if previous:
+                  # Use the actual built source, not the SHA that triggered Actions.
+                  marker = re.search(
+                      r"(?im)(?:^Commit sorgente:\s*|\bbuild from commit )([0-9a-f]{7,40})\b",
+                      previous.get("localizedDescription") or ""
+                  )
+                  try:
+                      if not marker:
+                          raise ValueError("No previous source commit")
+                      base = git("rev-parse", "--verify", marker.group(1) + "^{commit}")
+                      git("merge-base", "--is-ancestor", base, source)
+                      subjects = git(
+                          "log", "--no-merges", "--format=%s", f"{base}..{source}",
+                          "--", ".", ":(exclude).github/workflows/ios-build-ipa.yml"
+                      ).splitlines()
+                      heading = f"Novità dalla build {previous['buildVersion']}"
+                      if subjects:
+                          bullets = [f"• {line[:160]}" for line in subjects[:20]]
+                          if len(subjects) > 20:
+                              bullets.append(f"• Altri {len(subjects) - 20} commit.")
+                          notes = heading + "\n\n" + "\n".join(bullets)
+                      else:
+                          notes = heading + "\n\nNessuna modifica al codice o ai contenuti."
+                  except (subprocess.CalledProcessError, ValueError):
+                      notes = f"Changelog non disponibile per il confronto con la build {previous['buildVersion']}."
+
+          notes += f"\n\nCommit sorgente: {source}"
 
           release = {
               "version": os.environ["VERSION"],
