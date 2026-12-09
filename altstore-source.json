@@ -18,7 +18,7 @@
           "version": "2.0.14",
           "buildVersion": "46",
           "date": "2026-12-08T21:31:41Z",
-          "localizedDescription": "Automated iOS build from commit 042b17b.",
+          "localizedDescription": "Novità dalla build 43 (20 commit ufficiali)\n\n• Avventura: mappa con punti d’interesse già completati, note personalizzate e indicazioni verso luoghi e obiettivi delle missioni.\n• Partite: Ripeti azioni usa la cronologia del turno, salva le sequenze per il resto della partita e permette di ripeterle passo per passo anche su mobile.\n• IA e regole: corretti Aggressività ed Equipaggia, migliorate le decisioni sui sacrifici con Divorare e la gestione delle abilità delle terre con Nascondiglio già usate.\n• Rogue Commander: ribilanciati effetti e mazzi iniziali; aggiunti avversari Planebound generati per atto e nuovi modificatori casuali nei menu desktop.\n\nCommit sorgente: 042b17b2ae685cc77c02e5fb39110d40a1b33fb7",
           "downloadURL": "https://github.com/GXIzikiel/forge/releases/download/ios-2.0.14-46/forge-ios.ipa",
           "size": 257325822,
           "sha256": "c2d7ba05d5f0bd5e29815323e301696c4e37d45408a098f32f2fb9e96a60a832"
