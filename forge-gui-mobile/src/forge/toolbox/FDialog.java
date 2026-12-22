@@ -1,14 +1,11 @@
 package forge.toolbox;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Align;
 
 import forge.Forge;
 import forge.Graphics;
-import forge.util.IosForkBuildFlags;
-import forge.gui.GuiBase;
 import forge.animation.ForgeAnimation;
 import forge.assets.FSkinColor;
 import forge.assets.FSkinColor.Colors;
@@ -87,10 +84,7 @@ public abstract class FDialog extends FOverlay {
     }
 
     protected float getBottomMargin() {
-        if (IosForkBuildFlags.ENABLE_CUSTOM_IOS_UI && GuiBase.isIOS() && !Forge.isTabletDevice && Gdx.graphics != null) {
-            return Math.max(0f, Gdx.graphics.getSafeInsetBottom());
-        }
-        return 0f;
+        return 0;
     }
 
     @Override
@@ -236,31 +230,6 @@ public abstract class FDialog extends FOverlay {
         if (glass) { g.drawLine(1, VPrompt.GLASS_EDGE, 0, y, w, y); } else { g.drawLine(BORDER_THICKNESS, getBorderColor(), 0, y, w, y); }
 
         if (revealPercent == 0) { return; } //skip rest if hidden
-
-        // Keep iOS controls inside the safe area, but visually continue the
-        // original corner-button artwork to the physical bottom edge. This
-        // preserves the pre-safe-area look without putting labels or hitboxes
-        // under the home indicator.
-        float safeExtension = getHeight() - prompt.getBottom();
-        if (IosForkBuildFlags.ENABLE_CUSTOM_IOS_UI && safeExtension > 0f) {
-            final FButton btnOk = prompt.getBtnOk();
-            final FButton btnCancel = prompt.getBtnCancel();
-
-            btnOk.drawBottomVisualExtension(g,
-                    prompt.getLeft() + btnOk.getLeft(),
-                    prompt.getTop() + btnOk.getTop(),
-                    safeExtension);
-            if (btnMiddle != null) {
-                btnMiddle.drawBottomVisualExtension(g,
-                        prompt.getLeft() + btnMiddle.getLeft(),
-                        prompt.getTop() + btnMiddle.getTop(),
-                        safeExtension);
-            }
-            btnCancel.drawBottomVisualExtension(g,
-                    prompt.getLeft() + btnCancel.getLeft(),
-                    prompt.getTop() + btnCancel.getTop(),
-                    safeExtension);
-        }
 
         y += SWIPE_BAR_HEIGHT;
         if (glass) { g.drawLine(1, VPrompt.GLASS_EDGE, 0, y, w, y); } else { g.drawLine(BORDER_THICKNESS, getBorderColor(), 0, y, w, y); }

@@ -4,23 +4,12 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
-import forge.gui.GuiBase;
-
 public class Utils {
     public static final float BASE_WIDTH = 320f;
     public static final float BASE_HEIGHT = 480f;
     private static final float SCREEN_WIDTH = (float)Gdx.graphics.getWidth();
     private static final float SCREEN_HEIGHT = (float)Gdx.graphics.getHeight();
-    private static final float WIDTH_RATIO = SCREEN_WIDTH / BASE_WIDTH;
     private static final float HEIGHT_RATIO = SCREEN_HEIGHT / BASE_HEIGHT;
-
-    // Forge historically scales UI from height alone. On modern tall iPhones, height grows
-    // much faster than width, making fonts and other scaled UI metrics disproportionately
-    // large. Keep the upstream behavior elsewhere, but limit iOS scaling by the constrained
-    // screen dimension.
-    private static final float UI_SCALE = IosForkBuildFlags.ENABLE_CUSTOM_IOS_UI && GuiBase.isIOS()
-            ? Math.min(WIDTH_RATIO, HEIGHT_RATIO)
-            : HEIGHT_RATIO;
 
     private static final float AVG_FINGER_SIZE_CM = 1.1f;
 
@@ -47,7 +36,9 @@ public class Utils {
     }
 
     public static float scale(float value) {
-        return Math.round(value * UI_SCALE);
+        //use height ratio to prioritize making fonts look good
+        //fonts can always auto-scale down if container not wide enough
+        return Math.round(value * HEIGHT_RATIO);
     }
 
     public static long secondsToTimeSpan(float seconds) {
