@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "2.0.14",
+          "buildVersion": "49",
+          "date": "2026-12-22T07:51:48Z",
+          "localizedDescription": "Novità dalla build 47\n\n• Fix Darigaaz's hatched dragons not triggering enter abilities (#13437)\n• Adventure: let map objects be optional for clearing a dungeon (#13444)\n• Check method references in the iOS link audit (#13445)\n• AI: don't hold the land drop for cycling (#13441)\n• Fix image downloads crashing on iOS, and gate new iOS-missing calls (#13443)\n• Random color decks follow the lobby's format (#13436)\n• Add Shark Pup (NAC) (#13429)\n• AI: choose an opponent only when the ability targets a player (#13421)\n• Reduce combat predictions when the AI chooses which creatures to keep home (#13433)\n• Fix unresponsive touch controls in Rogue Commander mobile after screen transitions by resetting the screen's touch position when skipped animation frames leave \n• Forge Launcher: card images tab (#13424)\n• Adventure: draw map POI markers as a layer over the terrain (#13422)\n• Fix random RogueFlowTest failure and lazy loading of flavor names (#13419)\n• Fix illegal cards in randomly generated decks (#13423)\n• AI: stop endless loop checking whether a card can be cast from another card (#13420)\n• Random deck cleanup: copy limits, basic lands and no-legal-deck message (#13418)\n• AI: fix crash checking protection from a chosen player (#13404)\n• Adventure: take Commander precons from `quest/commanderprecons` (#13410)\n• AI: check regeneration last when predicting combat deaths to improve AI performance (#13402)\n• Fix resource leaks in forge-core (RSSReader, FileUtil) (#13406)\n• Altri 98 commit.\n\nCommit sorgente: d5574b924e85f37d49d4c2b1476954497b1aa24d",
+          "downloadURL": "https://github.com/GXIzikiel/forge/releases/download/ios-2.0.14-49/forge-ios.ipa",
+          "size": 258930636,
+          "sha256": "6b45f23a21cbe4f3f745441c7cc8576881e0f6ed94761ec311b584eaf1489762"
+        },
+        {
+          "version": "2.0.14",
           "buildVersion": "47",
           "date": "2026-12-09T06:09:19Z",
           "localizedDescription": "Novità dalla build 46\n\n• Adventure: map search, and map access from inside locations (#13260)\n• Fix macro playback freezing on mobile when a click needs a choice (#13267)\n\nCommit sorgente: 62c721fb8085acdadf457be4476f860481b56041",
@@ -49,15 +58,6 @@
           "downloadURL": "https://github.com/GXIzikiel/forge/releases/download/ios-2.0.14-42/forge-ios.ipa",
           "size": 257144857,
           "sha256": "ed33b1e6c49696b5846686877602244172f2b0c99035676edfdcb7e907712031"
-        },
-        {
-          "version": "2.0.14",
-          "buildVersion": "41",
-          "date": "2026-12-05T21:17:26Z",
-          "localizedDescription": "Automated iOS build from commit d2beb8e.",
-          "downloadURL": "https://github.com/GXIzikiel/forge/releases/download/ios-2.0.14-41/forge-ios.ipa",
-          "size": 257152583,
-          "sha256": "c925ffa8aee2347960507f0dd9fdd1a17f440fd4b6cb42955e310b7375818748"
         }
       ],
       "appPermissions": {
